@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  font-family: var(--font-sans);
+  background: #060714;
+  color: #eef0ff;
+  overflow: hidden;
+}
+
+/* Animated aurora backdrop (audit §2.6: calm, not distracting) */
+.aurora {
+  position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(1100px 600px at 15% -10%, rgba(124, 58, 237, 0.20), transparent 60%),
+    radial-gradient(900px 550px at 85% 0%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(1000px 700px at 55% 110%, rgba(236, 72, 153, 0.11), transparent 60%),
+    #060714;
+}
+.aurora::before, .aurora::after {
+  content: ""; position: absolute; width: 46vw; height: 46vw; border-radius: 9999px;
+  filter: blur(90px); opacity: 0.30;
+}
+.aurora::before { background: #7c3aed; top: -18vw; left: -10vw; animation: drift 26s ease-in-out infinite alternate; }
+.aurora::after { background: #0891b2; bottom: -22vw; right: -8vw; animation: drift 32s ease-in-out infinite alternate-reverse; }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(6vw, 4vh, 0) scale(1.15); }
+}
+.grain::after {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+.glass {
+  background: linear-gradient(145deg, rgba(255,255,255,0.11), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255,255,255,0.15);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.glass-soft {
+  background: rgba(255,255,255,0.045);
+  border: 1px solid rgba(255,255,255,0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.scroll-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-thin::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.16); border-radius: 8px; }
+.scroll-thin::-webkit-scrollbar-track { background: transparent; }
+
+.clamp2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+::selection { background: rgba(139, 92, 246, 0.45); }
+input[type="range"] { accent-color: #a78bfa; }
+/* Hide the WebView2/Edge native password reveal (black eye): the app has
+   its own white Show/Hide toggle on Protected password fields. */
+input::-ms-reveal, input::-ms-clear { display: none; }
+select option { color: #111; }
+
+/* Audit v2 §4: visible keyboard focus everywhere. */
+:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Audit v2 §2/§4: respect reduced-motion — calm, fast, no drift. */
+@media (prefers-reduced-motion: reduce) {
+  .aurora::before, .aurora::after { animation: none; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}

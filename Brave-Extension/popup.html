@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zennex</title>
+    <script type="module" crossorigin src="/popup.js"></script>
+    <link rel="stylesheet" crossorigin href="/popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <img class="logoImg" src="icons/icon128.png" alt="Zennex logo" />
+        <div>
+          <h1>Zennex</h1>
+          <p id="subtitle">Organize · Stack · Access</p>
+        </div>
+        <span id="bridge" class="bridge" title="Desktop vault bridge (Native Messaging)">bridge · …</span>
+      </header>
+
+      <section class="stats">
+        <div><strong id="openCount">–</strong><span>tabs open</span></div>
+        <div><strong id="groupCount">–</strong><span>tab groups</span></div>
+        <div><strong id="vaultCount">–</strong><span>in vault</span></div>
+      </section>
+
+      <button id="saveCurrent" class="primary">Save current tab (keep open)</button>
+      <button id="stashCurrent" class="primary alt">Save &amp; close current <kbd>Ctrl+Shift+Z</kbd></button>
+
+      <div id="dupBar" class="dup" hidden>
+        <p id="dupText">Already in your vault.</p>
+        <div class="row">
+          <button id="dupOpen" class="ghost grow">Open existing</button>
+          <button id="dupAnyway" class="ghost grow">Save anyway &amp; close</button>
+        </div>
+      </div>
+
+      <p id="bindingStatus" class="hint" role="status">Detecting this profile…</p>
+
+      <section id="groupBox" class="sweep" hidden>
+        <label>Your tab groups</label>
+        <div id="groupList"></div>
+      </section>
+
+      <div class="row">
+        <button id="importOpen" class="ghost grow">Import open tabs &amp; groups</button>
+        <button id="importSelected" class="ghost grow">Import selected tabs</button>
+      </div>
+      <button id="stashAll" class="ghost wide">Stash all tabs &amp; close them</button>
+
+      <section class="sweep">
+        <div class="rowInline">
+          <label for="sweepDays">Stale open tabs</label>
+          <select id="sweepDays" aria-label="Inactive for at least (days)">
+            <option value="3">3+ days</option>
+            <option value="7" selected>7+ days</option>
+            <option value="14">14+ days</option>
+            <option value="30">30+ days</option>
+          </select>
+          <button id="sweepBtn" class="ghost small">Find</button>
+        </div>
+        <div id="sweepList"></div>
+        <p id="sweepHint" class="hint">Suggests open tabs untouched that long (pinned, active, audible and private tabs excluded). Nothing moves without your tap.</p>
+      </section>
+
+      <div class="row">
+        <button id="openVault" class="ghost grow">Open vault</button>
+        <button id="undo" class="ghost grow" disabled>Undo last stash</button>
+      </div>
+
+      <p id="status" class="status" role="status">Tabs you stash are saved here first, then closed to free memory.</p>
+
+      <details>
+        <summary>Permissions, in plain words</summary>
+        <p class="hint">
+          <strong>Tabs / tab groups</strong> — see titles, addresses and native groups of open tabs so they can be saved/imported.<br />
+          <strong>Storage</strong> — your vault lives locally in this profile. No account, no cloud.<br />
+          <strong>Favicons</strong> — site icons on vault cards.<br />
+          <strong>Active tab + scripting</strong> — only when you press save here, to remember scroll position and any text you selected. Skipped on banking/payment sites, and pages are never injected otherwise. There is no on-page button anymore (audit v2).
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

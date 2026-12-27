@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Zennex — tab annex",
+  "version": "0.4.3",
+  "description": "Park open tabs and browser tab groups in your Zennex annex, close them to free memory, and restore them later in their original browser profile.",
+  "icons": {
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Zennex — stash tabs",
+    "default_popup": "popup.html",
+    "default_icon": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": ["tabs", "tabGroups", "storage", "favicon", "activeTab", "scripting", "contextMenus", "alarms"],
+  "host_permissions": ["http://127.0.0.1:17321/*"],
+  "commands": {
+    "save-current": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Z",
+        "mac": "Command+Shift+Z"
+      },
+      "description": "Save current tab to Zennex and close it"
+    },
+    "save-keep-open": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+L",
+        "mac": "Command+Shift+L"
+      },
+      "description": "Save current tab to Zennex (keep it open)"
+    }
+  }
+}

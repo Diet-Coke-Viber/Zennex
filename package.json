@@ -1,0 +1,22 @@
+{
+  "name": "zennex",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "app",
+    "extension"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=zennex-app",
+    "bridge": "node scripts/bridge-server.mjs",
+    "build:web": "npm run build --workspace=zennex-app",
+    "build:ext": "npm run build --workspace=zennex-extension",
+    "build:all": "npm run build:web && npm run build:ext && node extension/scripts/copy-dashboard.mjs",
+    "test": "vitest run packages/shared/src/index.test.ts"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.4"
+  }
+}

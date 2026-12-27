@@ -1,0 +1,26 @@
+Zennex for Brave/Chrome — how to add (60 seconds, no build needed)
+
+This folder IS the ready-to-use extension. Just load it:
+
+1. Open Brave and go to:  brave://extensions
+   (Chrome: chrome://extensions)
+2. Turn ON "Developer mode" (top-right toggle).
+3. Click "Load unpacked".
+4. Select THIS folder (the one containing this file and manifest.json):
+       Zennex\Brave-Extension
+5. Pin the Zennex icon (puzzle-piece menu in the toolbar) so it stays visible.
+
+Then click the Zennex toolbar icon on any page to save tabs to your vault:
+  - Save current tab (keep open) or Save & close
+  - Stash all tabs & close them
+  - Import open tabs / selected tabs / a tab group
+  - Shortcuts: Ctrl+Shift+Z save & close, Ctrl+Shift+L save (keep open)
+
+Sync: keep the Zennex app (Zennex.exe) running — it starts its own local
+sync bridge automatically, and your Brave saves appear in the app within
+seconds (and vice versa). No account, no cloud: everything stays on this PC.
+Protected tabs are encrypted with your Protected password before they ever
+leave the browser.
+
+Tip: after updating this extension folder, revisit brave://extensions and
+click the Reload arrow on Zennex to pick up the new version.
